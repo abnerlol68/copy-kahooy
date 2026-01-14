@@ -1,6 +1,8 @@
 let ws;
 let playerName = '';
 let currentAnswer = null;
+let timerInterval = null;
+let timeRemaining = 0;
 
 const screens = {
   join: document.getElementById('join-screen'),
@@ -13,6 +15,40 @@ const screens = {
 function showScreen(screenName) {
   Object.values(screens).forEach(screen => screen.classList.add('hidden'));
   screens[screenName].classList.remove('hidden');
+}
+
+function startTimer(seconds) {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+
+  timeRemaining = seconds;
+  const timerElement = document.getElementById('timer');
+  timerElement.textContent = timeRemaining;
+  timerElement.classList.remove('text-red-500');
+  timerElement.classList.add('text-blue-600');
+
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    timerElement.textContent = timeRemaining;
+
+    if (timeRemaining <= 5) {
+      timerElement.classList.remove('text-blue-600');
+      timerElement.classList.add('text-red-500');
+    }
+
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerElement.textContent = '0';
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
 }
 
 function connectWebSocket() {
@@ -101,8 +137,13 @@ function displayQuestion(data) {
   // Habilitar botones
   answerBtns.forEach(btn => {
     btn.disabled = false;
-    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+    btn.classList.remove('opacity-50', 'cursor-not-allowed', 'ring-4', 'ring-white');
   });
+
+  // Iniciar el contador de tiempo
+  if (data.timeLimit) {
+    startTimer(data.timeLimit);
+  }
 }
 
 function displayAnswerResult(data) {

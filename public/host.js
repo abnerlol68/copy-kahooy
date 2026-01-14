@@ -1,6 +1,8 @@
 let ws;
 let questions = [];
 let currentQuestionIndex = 0;
+let timerInterval = null;
+let timeRemaining = 0;
 
 const screens = {
   create: document.getElementById('create-screen'),
@@ -12,6 +14,40 @@ const screens = {
 function showScreen(screenName) {
   Object.values(screens).forEach(screen => screen.classList.add('hidden'));
   screens[screenName].classList.remove('hidden');
+}
+
+function startTimer(seconds) {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+
+  timeRemaining = seconds;
+  const timerElement = document.getElementById('timer');
+  timerElement.textContent = timeRemaining;
+  timerElement.classList.remove('text-red-500');
+  timerElement.classList.add('text-purple-600');
+
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    timerElement.textContent = timeRemaining;
+
+    if (timeRemaining <= 5) {
+      timerElement.classList.remove('text-purple-600');
+      timerElement.classList.add('text-red-500');
+    }
+
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      timerElement.textContent = '0';
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
 }
 
 // Cargar preguntas al iniciar
@@ -141,6 +177,11 @@ function displayQuestion(data) {
   });
 
   document.getElementById('answers-count').textContent = 'Respuestas: 0 / 0';
+
+  // Iniciar el contador de tiempo
+  if (data.timeLimit) {
+    startTimer(data.timeLimit);
+  }
 }
 
 function displayFinalResults(results) {

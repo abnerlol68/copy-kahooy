@@ -325,6 +325,7 @@ function sendQuestion(game) {
   const question = game.questions[game.currentQuestion];
   game.answers = {};
   game.questionStartTime = Date.now();
+  const timeLimit = 20; // 20 segundos por pregunta
 
   // Enviar pregunta a jugadores
   game.players.forEach(player => {
@@ -336,7 +337,8 @@ function sendQuestion(game) {
           question: question.question,
           options: question.options,
           questionNumber: game.currentQuestion + 1,
-          totalQuestions: game.questions.length
+          totalQuestions: game.questions.length,
+          timeLimit: timeLimit
         }
       });
     }
@@ -352,7 +354,8 @@ function sendQuestion(game) {
         options: question.options,
         correctAnswer: question.correctAnswer,
         questionNumber: game.currentQuestion + 1,
-        totalQuestions: game.questions.length
+        totalQuestions: game.questions.length,
+        timeLimit: timeLimit
       }
     });
   }
@@ -374,7 +377,7 @@ function handleAnswer(ws, data) {
   if (game.answers[ws.id]) return; // Ya respondió
 
   const timeElapsed = Date.now() - game.questionStartTime;
-  const maxTime = 20000; // 20 segundos
+  const maxTime = 30000; // 30 segundos
   const isCorrect = answer === question.correctAnswer;
 
   let points = 0;
