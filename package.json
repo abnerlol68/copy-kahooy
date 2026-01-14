@@ -1,0 +1,14 @@
+{
+  "name": "kahoot-clone",
+  "version": "1.0.0",
+  "description": "Una copia simple de Kahoot con Node.js y WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["kahoot", "quiz", "websockets"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {}
+}

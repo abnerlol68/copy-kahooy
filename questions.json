@@ -1,0 +1,27 @@
+[
+  {
+    "question": "¿Cuál es la capital de Francia?",
+    "options": ["Londres", "París", "Roma", "Madrid"],
+    "correctAnswer": 1
+  },
+  {
+    "question": "¿Cuántos continentes hay en el mundo?",
+    "options": ["5", "6", "7", "8"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "¿Qué lenguaje de programación usa Node.js?",
+    "options": ["Python", "Java", "JavaScript", "Ruby"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "¿En qué año llegó el hombre a la Luna?",
+    "options": ["1965", "1967", "1969", "1971"],
+    "correctAnswer": 2
+  },
+  {
+    "question": "¿Cuál es el océano más grande del mundo?",
+    "options": ["Atlántico", "Índico", "Ártico", "Pacífico"],
+    "correctAnswer": 3
+  }
+]

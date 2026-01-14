@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugador - Kahoot Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-purple-600 min-h-screen">
+  <div class="container mx-auto px-4 py-8">
+
+    <!-- Pantalla: Unirse -->
+    <div id="join-screen" class="max-w-md mx-auto">
+      <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">Unirse al Juego</h1>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-gray-700 font-bold mb-2">PIN del Juego</label>
+            <input type="text" id="pin-input"
+              class="w-full border-2 border-gray-300 rounded-lg p-3 text-2xl text-center font-bold"
+              placeholder="123456" maxlength="6">
+          </div>
+
+          <div>
+            <label class="block text-gray-700 font-bold mb-2">Tu Nombre</label>
+            <input type="text" id="name-input"
+              class="w-full border-2 border-gray-300 rounded-lg p-3 text-xl"
+              placeholder="Ingresa tu nombre">
+          </div>
+
+          <button id="join-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg text-xl transition">
+            Unirse
+          </button>
+        </div>
+
+        <div id="error-message" class="hidden mt-4 bg-red-100 border-2 border-red-400 text-red-700 px-4 py-3 rounded-lg">
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla: Esperando -->
+    <div id="waiting-screen" class="hidden max-w-md mx-auto">
+      <div class="bg-white rounded-2xl shadow-2xl p-8 text-center">
+        <div class="text-6xl mb-4">⏳</div>
+        <h1 class="text-2xl font-bold text-gray-700 mb-2">¡Estás dentro!</h1>
+        <p id="player-name-display" class="text-xl text-blue-600 font-bold mb-4">Nombre del Jugador</p>
+        <p class="text-gray-600">Esperando a que el host inicie el juego...</p>
+
+        <div class="mt-8 animate-pulse">
+          <div class="h-2 bg-blue-200 rounded"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla: Pregunta -->
+    <div id="question-screen" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-6">
+          <span id="question-counter" class="text-lg font-bold text-gray-600">Pregunta 1 de 5</span>
+        </div>
+
+        <h2 id="current-question" class="text-2xl font-bold text-center mb-8 text-gray-800">
+          ¿Cuál es la pregunta?
+        </h2>
+
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button class="answer-btn bg-red-500 hover:bg-red-600 text-white p-8 rounded-lg font-bold text-xl transition transform hover:scale-105" data-answer="0">
+            <div class="text-3xl mb-2">▲</div>
+            <div class="option-text">Opción 1</div>
+          </button>
+          <button class="answer-btn bg-blue-500 hover:bg-blue-600 text-white p-8 rounded-lg font-bold text-xl transition transform hover:scale-105" data-answer="1">
+            <div class="text-3xl mb-2">◆</div>
+            <div class="option-text">Opción 2</div>
+          </button>
+          <button class="answer-btn bg-yellow-500 hover:bg-yellow-600 text-white p-8 rounded-lg font-bold text-xl transition transform hover:scale-105" data-answer="2">
+            <div class="text-3xl mb-2">●</div>
+            <div class="option-text">Opción 3</div>
+          </button>
+          <button class="answer-btn bg-green-500 hover:bg-green-600 text-white p-8 rounded-lg font-bold text-xl transition transform hover:scale-105" data-answer="3">
+            <div class="text-3xl mb-2">■</div>
+            <div class="option-text">Opción 4</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pantalla: Resultado de Respuesta -->
+    <div id="answer-result-screen" class="hidden max-w-md mx-auto">
+      <div class="bg-white rounded-2xl shadow-2xl p-8 text-center">
+        <div id="result-icon" class="text-8xl mb-4">✓</div>
+        <h2 id="result-text" class="text-3xl font-bold mb-4">¡Correcto!</h2>
+        <p id="points-earned" class="text-2xl text-purple-600 font-bold mb-2">+850 puntos</p>
+        <p id="correct-answer-text" class="text-gray-600 hidden"></p>
+      </div>
+    </div>
+
+    <!-- Pantalla: Resultados Finales -->
+    <div id="results-screen" class="hidden max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <h1 class="text-4xl font-bold text-center text-purple-600 mb-8">Resultados Finales</h1>
+
+        <div id="final-results" class="space-y-4 mb-8">
+          <!-- Los resultados se generarán dinámicamente -->
+        </div>
+
+        <div class="text-center">
+          <a href="/" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg">
+            Volver al Inicio
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/player.js"></script>
+</body>
+</html>
